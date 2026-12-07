@@ -5,13 +5,30 @@
 
 const BASE = '/assets/vendor/mediapipe/';
 
+/* 本地模型加载兜底：wasm 下载慢 / MIME 配错 / 缓存写失败 / GPU 初始化挂起时，
+   不能让 await 无限挂着（按钮会永久「看相中」）。超时后 reject，让上层降级到
+   服务端视觉模型估测，不阻塞问事。 */
+const LOAD_TIMEOUT = 15000;
+
+const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
+  const t = setTimeout(() => reject(new Error(`${label}超时`)), ms);
+  promise.then(
+    (v) => { clearTimeout(t); resolve(v); },
+    (e) => { clearTimeout(t); reject(e); },
+  );
+});
+
 let landmarkerPromise = null;
 
 async function getLandmarker() {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
-      const { FaceLandmarker, FilesetResolver } = await import(`${BASE}vision_bundle.mjs`);
-      const vision = await FilesetResolver.forVisionTasks(`${BASE}wasm`);
+      const { FaceLandmarker, FilesetResolver } = await withTimeout(
+        import(`${BASE}vision_bundle.mjs`), LOAD_TIMEOUT, '识别模块加载',
+      );
+      const vision = await withTimeout(
+        FilesetResolver.forVisionTasks(`${BASE}wasm`), LOAD_TIMEOUT, '识别环境加载',
+      );
       const make = (delegate) => FaceLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: `${BASE}face_landmarker.task`, delegate },
         runningMode: 'IMAGE',
@@ -21,16 +38,16 @@ async function getLandmarker() {
         minTrackingConfidence: 0.4,
       });
       try {
-        return await make('GPU');
+        return await withTimeout(make('GPU'), LOAD_TIMEOUT, '模型初始化');
       } catch {
-        return await make('CPU');
+        return await withTimeout(make('CPU'), LOAD_TIMEOUT, '模型初始化');
       }
     })().catch((e) => {
       landmarkerPromise = null;
       throw e;
     });
   }
-  return landmarkerPromise;
+  return withTimeout(landmarkerPromise, LOAD_TIMEOUT * 3, '模型加载');
 }
 
 const loadImage = (src) => new Promise((resolve, reject) => {
@@ -189,8 +206,12 @@ let handPromise = null;
 async function getHandLandmarker() {
   if (!handPromise) {
     handPromise = (async () => {
-      const { HandLandmarker, FilesetResolver } = await import(`${BASE}vision_bundle.mjs`);
-      const vision = await FilesetResolver.forVisionTasks(`${BASE}wasm`);
+      const { HandLandmarker, FilesetResolver } = await withTimeout(
+        import(`${BASE}vision_bundle.mjs`), LOAD_TIMEOUT, '识别模块加载',
+      );
+      const vision = await withTimeout(
+        FilesetResolver.forVisionTasks(`${BASE}wasm`), LOAD_TIMEOUT, '识别环境加载',
+      );
       const make = (delegate) => HandLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: `${BASE}hand_landmarker.task`, delegate },
         runningMode: 'IMAGE',
@@ -199,10 +220,11 @@ async function getHandLandmarker() {
         minHandPresenceConfidence: 0.4,
         minTrackingConfidence: 0.4,
       });
-      try { return await make('GPU'); } catch { return await make('CPU'); }
+      try { return await withTimeout(make('GPU'), LOAD_TIMEOUT, '模型初始化'); }
+      catch { return await withTimeout(make('CPU'), LOAD_TIMEOUT, '模型初始化'); }
     })().catch((e) => { handPromise = null; throw e; });
   }
-  return handPromise;
+  return withTimeout(handPromise, LOAD_TIMEOUT * 3, '模型加载');
 }
 
 const HAND_EDGES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];

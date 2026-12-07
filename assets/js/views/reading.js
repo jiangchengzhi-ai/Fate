@@ -110,8 +110,6 @@ function readingView(cfg) {
 
       <p class="auto-note">上传照片，点下面的「看 相」，马上出结果，不用做题。</p>
 
-      <p class="scan-status" data-scan hidden><span class="spinner"></span><span>正在识别照片，约 5–15 秒…</span></p>
-
       <button class="manual-link" type="button" data-manual-toggle>没有照片，或想自己逐项选</button>
 
       <div data-manual hidden>
@@ -132,7 +130,6 @@ function readingView(cfg) {
     const countBox = $('[data-count-box]', root);
     const slot = $('[data-slot]', root);
     const manual = $('[data-manual]', root);
-    const scan = $('[data-scan]', root);
     let manualMode = false;
 
     const refresh = () => {
@@ -189,7 +186,6 @@ function readingView(cfg) {
       openSheet(`
         <h2>用照片来识别？</h2>
         <p>我们会识别这张照片，直接给出结果。照片不会保存，也不会写进记录里。</p>
-        <p>不用您一项项选，直接看结论就行。</p>
         <div class="acts">
           <button class="btn btn-primary" type="button" data-confirm>发送并看相</button>
           <button class="btn btn-ghost" type="button" data-close>取消</button>
@@ -198,15 +194,14 @@ function readingView(cfg) {
       $('[data-confirm]')?.addEventListener('click', async () => {
         closeSheet();
         goBtn.disabled = true;
-        goBtn.innerHTML = '<span class="spinner"></span>看 相 中';
-        scan.hidden = false;
-        scan.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        toast('识别中，约 5–15 秒');
+        const busy = (label) => { goBtn.innerHTML = `<span class="spinner"></span>${label}`; };
+        busy('正在准备…');
         try {
           let local = null;
           let quality = null;
           if (type === 'face') {
             try {
+              busy('正在测量…');
               const m = await measureFace(draft.photo);
               if (m.ok) {
                 local = m.measures;
@@ -222,6 +217,7 @@ function readingView(cfg) {
             } catch { /* 关键点不可用就走模型估测 */ }
           } else if (type === 'palm') {
             try {
+              busy('正在测量…');
               const m = await measureHand(draft.photo);
               if (m.ok) {
                 local = m.measures;
@@ -235,6 +231,7 @@ function readingView(cfg) {
               }
             } catch { /* 手部关键点不可用就走模型估测 */ }
           }
+          busy('正在解读…');
           const out = await api.vision(type, draft.photo, local);
           const entries = Object.entries(out.features || {});
           if (!entries.length) {
@@ -270,7 +267,6 @@ function readingView(cfg) {
             toast(msg || '识别失败，再试一次');
           }
         } finally {
-          scan.hidden = true;
           goBtn.disabled = false;
           goBtn.textContent = manualMode ? '生成批注' : '看 相';
         }

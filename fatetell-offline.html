@@ -358,7 +358,7 @@ img{display:block;max-width:100%}
 .photo-box{
   margin:16px 0 4px;
   border:1px dashed var(--line-strong);
-  border-radius:1px;
+  border-radius:18px;
   padding:18px;
   text-align:center;
   color:var(--text-3);
@@ -431,15 +431,17 @@ img{display:block;max-width:100%}
 .btn-block{width:100%}
 .btn-sm{height:38px;padding:0 15px;font-size:12.5px;letter-spacing:.1em;text-indent:.1em}
 
-/* ---------- 就绪状态卡 ---------- */
-.ready{
+/* ---------- 就绪状态卡 / 门类入口卡：同一套视觉语言 ----------
+   综合相就绪卡（.ready-*）与门类入口列表（.method*）共用此处定义，
+   避免两处卡片样式各自漂移。入口卡说明允许换行，就绪卡说明保持单行。 */
+.ready,.methods{
   display:flex;flex-direction:column;
   border:1px solid var(--line);
   border-radius:20px;
   overflow:hidden;
   margin-top:18px;
 }
-.ready-row{
+.ready-row,.method{
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -447,11 +449,12 @@ img{display:block;max-width:100%}
   padding:15px 18px;
   border-bottom:1px solid var(--line);
 }
-.ready-row:last-child{border-bottom:0}
-.ready-info{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ready-name{font-family:var(--sans);font-size:15px;letter-spacing:.08em;color:var(--text)}
+.ready-row:last-child,.method:last-child{border-bottom:0}
+.ready-info,.method-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ready-name,.method-name{font-family:var(--sans);font-size:15px;letter-spacing:.08em;color:var(--text)}
 .ready-note{font-size:12.5px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ready-go{
+.method-desc{font-size:13px;color:var(--text-3);line-height:1.6}
+.ready-go,.method-go{
   flex:0 0 auto;
   display:inline-flex;align-items:center;justify-content:center;
   height:38px;padding:0 17px;
@@ -462,7 +465,7 @@ img{display:block;max-width:100%}
   text-decoration:none;
   transition:background .2s var(--ease),border-color .2s var(--ease);
 }
-.ready-go:hover{background:rgba(140,107,63,.09);border-color:var(--brass)}
+.ready-go:hover,.method:hover .method-go{background:rgba(140,107,63,.09);border-color:var(--brass)}
 .ready-row.is-done .ready-go{color:var(--text-3);border-color:var(--line-strong)}
 
 /* ---------- 字段 ---------- */
@@ -962,19 +965,7 @@ select.input option:checked{background:#233028;color:#F5EBD6}
 .kb-stats b{font-family:var(--sans);font-size:20px;font-weight:400;color:var(--brass-hi);margin-right:5px;letter-spacing:.02em}
 .kb-stats code{font-family:var(--sans);font-size:11px;color:var(--brass-hi);border-bottom:1px solid var(--brass-soft)}
 
-.methods{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:22px}
-.method{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:4px 14px;
-  padding:16px 2px;
-  border-bottom:1px solid var(--line);
-  transition:background .22s var(--ease);
-}
-.method:hover{background:rgba(122,82,48,.05)}
-.method-name{font-family:var(--sans);font-size:16px;letter-spacing:.12em}
-.method-desc{grid-column:1;font-size:11.5px;color:var(--text-3);letter-spacing:.03em}
-.method-go{grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--brass);font-size:15px}
+/* 门类入口卡样式已与就绪卡合并定义，见上方「就绪状态卡 / 门类入口卡」 */
 
 .books{display:flex;flex-direction:column;margin-top:6px}
 .book-row{
@@ -1148,7 +1139,7 @@ select.input option:checked{background:#233028;color:#F5EBD6}
 .inline-warn{border:1px solid var(--brass-soft);background:rgba(122,82,48,.06);padding:14px;margin-top:16px;display:flex;gap:14px;align-items:center;justify-content:space-between}
 .inline-warn p{font-size:12px;line-height:1.8;color:var(--text-2);margin:0}
 .inline-warn .btn{flex:0 0 auto;white-space:nowrap}
-.more-toggle{width:100%;margin-top:18px;padding:13px;border:1px dashed var(--line-strong);color:var(--text-2);font-size:12.5px;letter-spacing:.08em;background:none}
+.more-toggle{width:100%;margin-top:18px;padding:13px;border:1px dashed var(--line-strong);border-radius:18px;color:var(--text-2);font-size:12.5px;letter-spacing:.08em;background:none}
 .more-toggle:hover{border-color:var(--brass-soft);color:var(--text)}
 .more-toggle[aria-expanded="true"]{border-style:solid;border-color:var(--brass-soft);color:var(--brass-hi)}
 .more-fields{margin-top:2px}
@@ -1167,9 +1158,6 @@ select.input option:checked{background:#233028;color:#F5EBD6}
 /* ---------- 识别中的转圈 ---------- */
 .spinner{display:inline-block;width:14px;height:14px;margin-right:10px;vertical-align:-2px;border:2px solid rgba(233,228,214,.22);border-top-color:var(--brass-hi);border-radius:50%;animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.scan-status{display:flex;align-items:center;margin:14px 0 0;font-size:12.5px;letter-spacing:.04em;color:var(--text-2)}
-.scan-status[hidden]{display:none}
-.scan-status .spinner{flex:0 0 auto}
 @media (prefers-reduced-motion: reduce){.spinner{animation-duration:2.4s}}
 
 
@@ -1536,11 +1524,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .view{animation:paperIn var(--motion-slow) var(--ease-paper) both}
   @keyframes paperIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  .toast{animation:paperToast var(--motion-base) var(--ease-paper) both}
-  @keyframes paperToast{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  /* v3.0.4：toast 不用 keyframes 动画——both 的 forwards 会永久锁住 opacity:1，
+     移除 .on 后无法淡出，导致「解读完成」黑块不消失。app.css 的 transition
+     已实现同样的上浮淡入，这里回归它，淡入淡出才对称。 */
 
-  .sheet{animation:paperSheet var(--motion-slow) var(--ease-paper) both}
-  @keyframes paperSheet{from{transform:translateY(24px);opacity:.7}to{transform:none;opacity:1}}
+  /* v3.0.5：sheet 同理删掉 keyframes 动画。paperSheet 的终态 transform:none
+     丢掉了居中用的 translateX(-50%)，被 both 锁死后弹窗整体右移半个身宽、
+     右侧溢出屏幕；且关闭时也弹不下去。回归 app.css 的 transition 才对称。 */
 }
 
 /* 尊重系统减弱动效 */
@@ -1579,6 +1569,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hour-unknown{border-radius:14px}
 .btn{border-radius:999px}
 .btn-primary{padding:14px 30px}
+
+/* v3.0.3 原生下拉可读性：app.css 的 v1 暗色基座给 option 留了深底浅字，
+   后续 .date3 select option 又把字改成暗色，结果深底+暗字只有 hover 项看得清。
+   这里统一收口为浅纸底 + 墨字，选中项用暖褐淡底，不用浏览器默认蓝高亮。 */
+select.input option,select option{background:var(--ink-2);color:var(--text)}
+select.input option:checked,select option:checked{background:var(--brass-soft);color:var(--text)}
 
 /* v3.0 同类收口：动作按钮不再伪装成下划线小字（与就绪卡胶囊按钮同一语言）。
    正文内联链接的下划线是正当语义，保留不动。 */
@@ -1983,7 +1979,7 @@ globalThis.fetch = (url, opt) => {
 
 
 /* ---------- 离线数据层：没有 Node 服务时使用 ---------- */
-const __KB = {"categories":[{"id":"ming","name":"命","glyph":"命","sub":"四柱","intro":"以出生年月日时立四柱，看五行强弱与十神格局。命是底色，运是次序。","methods":[{"id":"bazi","name":"四柱排盘","desc":"生日时辰 → 四柱、五行、十神","href":"#/ming"}]},{"id":"bu","name":"卜","glyph":"卜","sub":"占断","intro":"以当下之时起课，问一件具体的事。卜重时机，讲究一事一占。","methods":[{"id":"xiaoliuren","name":"小六壬","desc":"月日时三数 → 六宫吉凶","href":"#/bu"}]},{"id":"xiang","name":"相","glyph":"相","sub":"形神","intro":"相人形神气色，观其骨肉与神态。相不独论，须与命、行合看。","methods":[{"id":"face","name":"面相","desc":"三停五官 → 六维气象","href":"#/face"},{"id":"palm","name":"手相","desc":"掌型三线 → 六维气象","href":"#/palm"},{"id":"combo","name":"综合相","desc":"面相 + 手相 + 生辰，合起来看一个人","href":"#/combo"}]},{"id":"kan","name":"堪舆","glyph":"堪","sub":"方位","intro":"以坐向定宅卦，以生年定命卦。宅有宅气，人有命气，两气相参。","methods":[{"id":"yangzhai","name":"阳宅","desc":"宅向 · 门 · 床 · 灶 · 书桌","href":"#/compass"},{"id":"yinzha","name":"阴宅","desc":"坐向 · 来去水 · 形势","href":"#/yinzha"}]},{"id":"ze","name":"择日","glyph":"择","sub":"趋避","intro":"以月建日辰定建除十二神，参黄道黑道，择可用之日，避所忌之时。","methods":[{"id":"zeri","name":"黄历择日","desc":"日期 → 建除、宜忌、冲煞","href":"#/ze"}]}],"books":[{"id":"yuanhai-ziping","title":"渊海子平","author":"宋·徐升 编","cat":"ming","edition":"明刻本","authority":"中","note":"子平法总汇，托名徐升。明刻本与后世通行本条文互有出入，宜以明嘉靖、万历间刻本参校。","source":"public-domain","status":"metadata","passageCount":0},{"id":"sanming-tonghui","title":"三命通会","author":"明·万民英","cat":"ming","edition":"《四库全书》本（十二卷）","authority":"高","note":"四库著录，体系最完整，是命理集大成之作；文字以四库本最可信。","source":"public-domain","status":"excerpts","passageCount":1},{"id":"ditiansui","title":"滴天髓阐微","author":"旧题宋·京图 撰，明·刘基 注，清·任铁樵 增注","cat":"ming","edition":"清光绪刻本","authority":"高","note":"原书简奥，任铁樵注本最详备。读法：先原文，后任注，勿以后人歌诀代原文。","source":"public-domain","status":"excerpts","passageCount":3},{"id":"ziping-zhenquan","title":"子平真诠","author":"清·沈孝瞻","cat":"ming","edition":"清刻本；民国徐乐吾评注本","authority":"高","note":"论格局取用最精。原书四十七篇，徐注可参，但徐氏掺入己意，需分辨。","source":"public-domain","status":"excerpts","passageCount":1},{"id":"qiongtong-baojian","title":"穷通宝鉴","author":"清·余春台 辑（原名《栏江网》）","cat":"ming","edition":"民国徐乐吾评注本","authority":"中","note":"按月令论调候，实用性强；徐注本流传最广，原文需与旧本对校。","source":"public-domain","status":"metadata","passageCount":1},{"id":"zhouyi","title":"周易","author":"旧题伏羲、文王、孔子","cat":"bu","edition":"《十三经注疏》本（王弼注、孔颖达疏）","authority":"高","note":"经传合编的通行底本。占筮用本卦变卦，义理与象数两路不可偏废。","source":"public-domain","status":"metadata","passageCount":0},{"id":"meihua-yishu","title":"梅花易数","author":"旧题宋·邵雍","cat":"bu","edition":"清刻本","authority":"中","note":"托名邵雍，实为明人辑录。起卦简捷，最宜初学者体会象数。","source":"public-domain","status":"metadata","passageCount":0},{"id":"bushi-zhengzong","title":"卜筮正宗","author":"清·王洪绪","cat":"bu","edition":"清康熙刻本","authority":"高","note":"六爻纳甲体系完备，条理清楚，是六爻入门与进阶的常用底本。","source":"public-domain","status":"metadata","passageCount":0},{"id":"zengshan-buyi","title":"增删卜易","author":"清·野鹤老人","cat":"bu","edition":"清乾隆刻本","authority":"高","note":"以实占案例立论，重验证，少空谈，宜与《卜筮正宗》对读。","source":"public-domain","status":"metadata","passageCount":0},{"id":"liuren-da-quan","title":"六壬大全","author":"明·佚名 辑","cat":"bu","edition":"《四库全书》本（十二卷）","authority":"高","note":"四库著录，六壬课式与神将最全，是六壬的骨干文献。","source":"public-domain","status":"metadata","passageCount":0},{"id":"xiaoliuren-ben","title":"小六壬（掐指一算）","author":"民间口诀，无单一作者","cat":"bu","edition":"通行口诀本","authority":"中","note":"六宫（大安、留连、速喜、赤口、小吉、空亡）依月日时顺数。口诀流派多，取最通行的一套。","source":"public-domain","status":"excerpts","passageCount":2},{"id":"shenxiang-quanbian","title":"神相全编","author":"旧题宋·陈抟，明人增补","cat":"xiang","edition":"明万历刻本（《四库全书存目丛书》影印）","authority":"高","note":"十二卷，集相法之大成。托名陈抟，实际成书于明。明刻本最全，清《图书集成》本有删节。","source":"public-domain","status":"excerpts","passageCount":6},{"id":"mayi-shenxiang","title":"麻衣神相","author":"旧题宋·麻衣道者","cat":"xiang","edition":"明刊本","authority":"中","note":"流传最广的相书，坊刻极多，讹误亦多。宜取明刊足本，勿用晚近删改本。","source":"public-domain","status":"excerpts","passageCount":5},{"id":"taiqing-shenjian","title":"太清神鉴","author":"旧题后周·王朴","cat":"xiang","edition":"《四库全书》本（六卷）","authority":"高","note":"四库自《永乐大典》辑出，是现存体系较古的相书，文字可信度高。","source":"public-domain","status":"metadata","passageCount":2},{"id":"liuzhuang-xiangfa","title":"柳庄相法","author":"明·袁珙","cat":"xiang","edition":"明刻本","authority":"中","note":"袁珙（柳庄）以相术名于永乐朝。书多后人附益，需与《明史》本传参看。","source":"public-domain","status":"metadata","passageCount":2},{"id":"xiangli-hengzhen","title":"相理衡真","author":"清·陈钊","cat":"xiang","edition":"清道光刻本","authority":"中","note":"清代相法总结性著作，条理清晰，附图较多。","source":"public-domain","status":"metadata","passageCount":1},{"id":"zangshu","title":"葬书","author":"旧题晋·郭璞","cat":"kan","edition":"《四库全书》本","authority":"高","note":"风水理论的源头文本。「乘生气」三字是全书纲领。后人注本极多，宜以四库本原文为准。","source":"public-domain","status":"excerpts","passageCount":5},{"id":"bazhai-mingjing","title":"八宅明镜","author":"旧题明·顾吾庐","cat":"kan","edition":"清乾隆刻本","authority":"中","note":"八宅法最流行的读本。作者与成书年代有争议，用法以东西四宅、大游年歌为骨干。","source":"public-domain","status":"excerpts","passageCount":3},{"id":"yangzhai-sanyao","title":"阳宅三要","author":"清·赵九峰","cat":"kan","edition":"清道光刻本","authority":"高","note":"以门、主、灶为三要，重实用，是阳宅法的入门正书。","source":"public-domain","status":"excerpts","passageCount":1},{"id":"shenshi-xuankong","title":"沈氏玄空学","author":"清·沈竹礽（沈绍勋）","cat":"kan","edition":"民国铅印本","authority":"高","note":"玄空飞星的集成之作。沈氏自述得章仲山传本，书出较晚，理论完整。","source":"public-domain","status":"metadata","passageCount":0},{"id":"dili-wujue","title":"地理五诀","author":"清·赵九峰","cat":"kan","edition":"清道光刻本","authority":"中","note":"龙、穴、砂、水、向五诀，是峦头法的普及读本。","source":"public-domain","status":"metadata","passageCount":0},{"id":"xieji-bianfang","title":"协纪辨方书","author":"清·允禄 等奉敕撰","cat":"ze","edition":"《四库全书》本（三十六卷）","authority":"高","note":"择日的官修总汇，神煞、宜忌、建除的权威依据。乾隆四年武英殿本最善。","source":"public-domain","status":"excerpts","passageCount":5},{"id":"xiangji-tongshu","title":"象吉通书","author":"清·魏鉴","cat":"ze","edition":"清刻本","authority":"中","note":"民间择日常用通书，内容庞杂，宜与《协纪辨方书》对校后使用。","source":"public-domain","status":"metadata","passageCount":0},{"id":"aotou-tongshu","title":"鳌头通书","author":"清·佚名","cat":"ze","edition":"清刻本","authority":"中","note":"通书类汇编，实用条目多，理论性弱。","source":"public-domain","status":"metadata","passageCount":0},{"id":"yuxia-ji","title":"玉匣记","author":"旧题晋·许真君","cat":"ze","edition":"清刻本","authority":"低","note":"民俗择日手册，托名许逊。流传广而来源杂，只宜作民俗材料，不宜作术理依据。","source":"public-domain","status":"metadata","passageCount":0}],"passages":[{"id":"dts-01","book":"ditiansui","kind":"原文","chapter":"通神论·寒暖","text":"天道有寒暖，发育万物，人道得之，不可过也。","tags":["命","调候","五行"]},{"id":"dts-02","book":"ditiansui","kind":"原文","chapter":"通神论·燥湿","text":"地道有燥湿，生成品汇，人道得之，不可偏也。","tags":["命","调候","五行"]},{"id":"dts-03","book":"ditiansui","kind":"原文","chapter":"六亲论","text":"何知其人富，财气通门户；何知其人贵，官星有理会。","tags":["命","财官","格局"]},{"id":"zpzq-01","book":"ziping-zhenquan","kind":"原文","chapter":"论用神","text":"八字用神，专求月令，以日干配月令地支，而生克不同，格局分焉。","tags":["命","用神","月令"]},{"id":"smth-01","book":"sanming-tonghui","kind":"提要","chapter":"卷首·十神","text":"以日干为我，与其余三干四支的生克关系定十神：比肩、劫财、食神、伤官、偏财、正财、七杀、正官、偏印、正印。十神不是吉凶标签，而是关系的名字。","tags":["命","十神"]},{"id":"qttj-01","book":"qiongtong-baojian","kind":"提要","chapter":"调候总论","text":"按月令寒暖燥湿取用：先看日主生于何月、需何气，再论扶抑。调候与扶抑冲突时，先调候后扶抑。","tags":["命","调候","用神"]},{"id":"zangshu-03","book":"zangshu","kind":"原文","chapter":"内篇","text":"人受体于父母，本骸得气，遗体受荫。","tags":["堪舆","生气","感应"]},{"id":"yzsy-01","book":"yangzhai-sanyao","kind":"提要","chapter":"卷首","text":"阳宅三要：门、主、灶。门为一宅之口，主为一家之尊，灶为一室之养。三者方位相配，再看宅命是否同组。","tags":["堪舆","阳宅","门主灶"]},{"id":"bzmj-01","book":"bazhai-mingjing","kind":"提要","chapter":"东西四宅","text":"以坐山定宅卦，以生年定命卦。坎、离、震、巽为东四，乾、坤、艮、兑为西四。命宅同组则气口相合，异组则以床位、书桌、常驻位置化解。","tags":["堪舆","八宅","命卦"]},{"id":"sxqb-01","book":"shenxiang-quanbian","kind":"提要","chapter":"相法总纲","text":"相分三停：上停主少年至三十，中停主三十至五十，下停主五十以后。五官各有所主，须合看，不可执一官定人。","tags":["相","三停","五官"]},{"id":"myx-01","book":"mayi-shenxiang","kind":"提要","chapter":"形神","text":"相不独论。形不足而神有余者，犹可为；形有余而神不足者，难持久。看相先看神，再看骨肉气色。","tags":["相","形神","总纲"]},{"id":"tqsj-01","book":"taiqing-shenjian","kind":"提要","chapter":"形神气色","text":"形、神、气、色四者，形为骨肉，神为目光，气为呼吸，色为肤色。四者之中，神最易变，也最难看。","tags":["相","形神","气色"]},{"id":"xlr-01","book":"xiaoliuren-ben","kind":"提要","chapter":"六宫","text":"小六壬六宫：大安、留连、速喜、赤口、小吉、空亡。以农历月、日、时三数，从大安起顺数，落宫断事。","tags":["卜","小六壬","六宫"]},{"id":"xlr-02","book":"xiaoliuren-ben","kind":"原文","chapter":"六宫口诀（节引）","text":"大安事事昌；留连事难成；速喜喜来临；赤口主口舌；小吉最吉昌；空亡事不祥。","tags":["卜","小六壬","口诀"]},{"id":"xjbf-01","book":"xieji-bianfang","kind":"提要","chapter":"建除十二神","text":"建除十二神：建、除、满、平、定、执、破、危、成、收、开、闭。以月建与日辰相配，周而复始。除、危、定、执、成、开为吉，建、满、平、收、破、闭多忌。","tags":["择日","建除","宜忌"]},{"id":"xjbf-02","book":"xieji-bianfang","kind":"提要","chapter":"择日次序","text":"择日先看用事，再看月建，再看日辰与主命是否相冲。吉神多而用事宜者为上，不宜只取神煞名目。","tags":["择日","用事","月建"]},{"id":"sx-st-01","book":"shenxiang-quanbian","kind":"提要","chapter":"相分三停","text":"相法以三停分人生三段：上停自发际至眉，主少年至三十，看长辈缘与思路；中停自眉至鼻底，主中年，看财官与执行；下停自鼻底至颏，主晚运与根基。三停匀停为佳，一停独长为偏。","tags":["相","三停","额","鼻","口","颏"]},{"id":"sx-wg-02","book":"shenxiang-quanbian","kind":"提要","chapter":"五官取象","text":"五官各有所主：眉为保寿官，看兄弟与情绪；眼为监察官，看神气与决断；鼻为审辨官，看财帛与自我；口为出纳官，看言语与食禄；耳为采听官，看早年与信息。五官贵在相配，不贵在单处突出。","tags":["相","五官","眉","眼","鼻","口","耳"]},{"id":"sx-wy-03","book":"shenxiang-quanbian","kind":"提要","chapter":"五岳四渎","text":"五岳者，额为南岳，颏为北岳，鼻为中岳，两颧为东西岳。五岳宜相互朝拱，中岳宜高而不孤，东西岳宜辅而不逼。四渎指耳目口鼻之窍，宜清而不滞。","tags":["相","五岳","颧","额","鼻"]},{"id":"sx-qse-04","book":"liuzhuang-xiangfa","kind":"提要","chapter":"气色先后","text":"相法先看骨格，次看气色。骨格定一生之局，气色看一时之运。气色宜明润含蓄，忌晦暗浮燥；四时气色各有主，不可执一而论。","tags":["相","气色","骨相"]},{"id":"my-sx-05","book":"mayi-shenxiang","kind":"提要","chapter":"掌型五行","text":"掌型分五行：木形掌长而瘦，土形掌厚而方，水形掌圆而软，金形掌方而坚，火形掌上尖下阔。掌型只论形态，须与指长、掌厚合看，不可单取一项。","tags":["相","手相","掌型","五行"]},{"id":"my-sx-06","book":"mayi-shenxiang","kind":"提要","chapter":"掌中三线","text":"掌中三线：生命线自虎口环拇指根而下，看精力与根基；智慧线自拇指与食指之间横出，看思路与决断；感情线自小指下横出，看情绪与人事。三线宜深长连贯，忌断裂交杂。","tags":["相","手相","生命线","智慧线","感情线"]},{"id":"my-sx-07","book":"mayi-shenxiang","kind":"提要","chapter":"掌丘与指","text":"掌丘以丰满者为气足：金星丘在拇指根，主精力；木星丘在食指根，主进取；月丘在小指下缘，主想象。指长掌短者偏思，指短掌长者偏行；食指与无名指长短之比，只作性格倾向参考。","tags":["相","手相","掌丘","指长","金星丘"]},{"id":"tq-gx-08","book":"taiqing-shenjian","kind":"提要","chapter":"骨相与形神","text":"太清神鉴重形神：形者骨肉皮毛，神者眼神气色。形可有余，神不可散；骨欲其藏，肉欲其称。相形不如相神，神藏于目，动静之间最见真伪。","tags":["相","骨相","神气","眼"]},{"id":"lz-zhi-09","book":"liuzhuang-xiangfa","kind":"提要","chapter":"痣与瑕疵","text":"痣有善恶：色润而藏者为善，色枯而露者为恶。面痣以隐为贵，显处之痣只作提醒，不作吉凶断语。相法论痣，须合部位与气色，不可见痣即断。","tags":["相","痣","气色"]},{"id":"xl-ht-10","book":"xiangli-hengzhen","kind":"提要","chapter":"相不独论","text":"相理衡真反复申明：相不独论。一官之美不能掩五官之失，一面之象不能定一生之运。须合形、神、气、色，再参以行事与环境，方为完相。","tags":["相","相不独论","形神"]},{"id":"zs-01","book":"zangshu","kind":"原文","chapter":"内篇","text":"葬者，乘生气也。五气行乎地中，发而生乎万物。","tags":["堪舆","阴宅","葬","生气","风水"],"source":"《葬书》内篇（通行本）"},{"id":"zs-02","book":"zangshu","kind":"原文","chapter":"内篇","text":"气乘风则散，界水则止。","tags":["堪舆","阴宅","风水","水法"],"source":"《葬书》内篇（通行本）"},{"id":"zs-03","book":"zangshu","kind":"原文","chapter":"内篇","text":"古人聚之使不散，行之使有止，故谓之风水。","tags":["堪舆","阴宅","风水"],"source":"《葬书》内篇（通行本）"},{"id":"dy-01","book":"bazhai-mingjing","kind":"原文","chapter":"大游年歌","text":"乾六天五祸绝延生，坎五天生延绝祸六，艮六绝祸生延天五，震延生祸绝五天六，巽天五六祸生绝延，离六五绝延祸生天，坤天延绝生祸五六，兑生祸延绝六五天。","tags":["堪舆","阳宅","八宅","大游年","九星"],"source":"八宅通行歌诀"},{"id":"jc-01","book":"xieji-bianfang","kind":"原文","chapter":"建除","text":"建满平收黑，除危定执黄，成开皆可用，闭破不相当。","tags":["择日","建除","黄黑道","宜忌"],"source":"建除黄黑道通行口诀"},{"id":"bz-01","book":"bazhai-mingjing","kind":"提要","chapter":"东西四宅","text":"八宅以坐向分东四宅与西四宅：坎、离、震、巽为东四；乾、坤、艮、兑为西四。命卦与宅卦同组为吉，异组则方位于人不利。","tags":["堪舆","阳宅","八宅","东西四宅","命卦"],"source":"本项目据八宅通行法归纳"},{"id":"sh-01","book":"zangshu","kind":"提要","chapter":"三合双山","text":"三合水法以双山五行定局：申子辰属水、寅午戌属火、巳酉丑属金、亥卯未属木。定局之后按长生十二宫论来去水，宜生旺方来、墓绝方去。","tags":["堪舆","阴宅","三合","双山","十二长生","水法"],"source":"本项目据三合通行法归纳"},{"id":"jc-02","book":"xieji-bianfang","kind":"提要","chapter":"建除取义","text":"建除十二神依次为建、除、满、平、定、执、破、危、成、收、开、闭。建为月建，破为月破；成、开、定、执多取，破、闭、平、收多避。","tags":["择日","建除","月建","月破","宜忌"],"source":"本项目据建除通行法归纳"},{"id":"ze-01","book":"xieji-bianfang","kind":"提要","chapter":"冲煞","text":"择日以日支与主事人生年支相冲为冲本命，大事宜避；月破、岁破另论。冲煞只作避忌之一，不代替对具体事项的判断。","tags":["择日","冲煞","本命","月破","岁破"],"source":"本项目据通书通行法归纳"},{"id":"sx-qse-11","book":"shenxiang-quanbian","kind":"提要","chapter":"气色四时","text":"气色分四时：春青、夏赤、秋白、冬黑，四季末十八日属土。气色宜明润含蓄，忌晦暗浮燥；看气色先分部位，再论生克。","tags":["相","气色","四时","五行"],"source":"本项目据相法通行说归纳"},{"id":"my-zhangqiu-12","book":"mayi-shenxiang","kind":"提要","chapter":"掌丘分区","text":"掌丘分七区：金星丘在拇指根，主精力；木星丘在食指根，主进取；土星丘在中指根，主责任；太阳丘在无名指根，主声名；水星丘在小指根，主应变；月丘在小指下缘，主想象；火星丘在虎口与掌缘，主胆气。","tags":["相","手相","掌丘","金星丘","月丘","火星丘"],"source":"本项目据手相通行说归纳"},{"id":"sx-wyue-13","book":"shenxiang-quanbian","kind":"提要","chapter":"五岳朝拱","text":"五岳以鼻为中岳，额南岳，颏北岳，两颧东西岳。五岳宜朝拱有情：中岳宜高而不孤，东西岳宜辅而不逼，南北岳宜称而不陷。","tags":["相","五岳","颧","额","鼻","颏"],"source":"本项目据相法通行说归纳"}]};
+const __KB = {"categories":[{"id":"ming","name":"命","glyph":"命","sub":"四柱","intro":"以出生年月日时立四柱，看五行强弱与十神格局。命是底色，运是次序。","methods":[{"id":"bazi","name":"四柱排盘","desc":"生日时辰 → 四柱、五行、十神","href":"#/ming"}]},{"id":"bu","name":"卜","glyph":"卜","sub":"占断","intro":"以当下之时起课，问一件具体的事。卜重时机，讲究一事一占。","methods":[{"id":"xiaoliuren","name":"小六壬","desc":"月日时三数 → 六宫吉凶","href":"#/bu"}]},{"id":"xiang","name":"相","glyph":"相","sub":"形神","intro":"看面相、手相。拍一张照片，直接出结果；也可以自己逐项选。","methods":[{"id":"face","name":"面相","desc":"上传正面照 → 直接看相","href":"#/face"},{"id":"palm","name":"手相","desc":"上传掌心照 → 直接看相","href":"#/palm"},{"id":"combo","name":"综合相","desc":"面相 + 手相 + 生辰，合起来看一个人","href":"#/combo"}]},{"id":"kan","name":"堪舆","glyph":"堪","sub":"方位","intro":"以坐向定宅卦，以生年定命卦。宅有宅气，人有命气，两气相参。","methods":[{"id":"yangzhai","name":"阳宅","desc":"宅向 · 门 · 床 · 灶 · 书桌","href":"#/compass"},{"id":"yinzha","name":"阴宅","desc":"坐向 · 来去水 · 形势","href":"#/yinzha"}]},{"id":"ze","name":"择日","glyph":"择","sub":"趋避","intro":"以月建日辰定建除十二神，参黄道黑道，择可用之日，避所忌之时。","methods":[{"id":"zeri","name":"黄历择日","desc":"日期 → 建除、宜忌、冲煞","href":"#/ze"}]}],"books":[{"id":"yuanhai-ziping","title":"渊海子平","author":"宋·徐升 编","cat":"ming","edition":"明刻本","authority":"中","note":"子平法总汇，托名徐升。明刻本与后世通行本条文互有出入，宜以明嘉靖、万历间刻本参校。","source":"public-domain","status":"metadata","passageCount":0},{"id":"sanming-tonghui","title":"三命通会","author":"明·万民英","cat":"ming","edition":"《四库全书》本（十二卷）","authority":"高","note":"四库著录，体系最完整，是命理集大成之作；文字以四库本最可信。","source":"public-domain","status":"excerpts","passageCount":1},{"id":"ditiansui","title":"滴天髓阐微","author":"旧题宋·京图 撰，明·刘基 注，清·任铁樵 增注","cat":"ming","edition":"清光绪刻本","authority":"高","note":"原书简奥，任铁樵注本最详备。读法：先原文，后任注，勿以后人歌诀代原文。","source":"public-domain","status":"excerpts","passageCount":3},{"id":"ziping-zhenquan","title":"子平真诠","author":"清·沈孝瞻","cat":"ming","edition":"清刻本；民国徐乐吾评注本","authority":"高","note":"论格局取用最精。原书四十七篇，徐注可参，但徐氏掺入己意，需分辨。","source":"public-domain","status":"excerpts","passageCount":1},{"id":"qiongtong-baojian","title":"穷通宝鉴","author":"清·余春台 辑（原名《栏江网》）","cat":"ming","edition":"民国徐乐吾评注本","authority":"中","note":"按月令论调候，实用性强；徐注本流传最广，原文需与旧本对校。","source":"public-domain","status":"metadata","passageCount":1},{"id":"zhouyi","title":"周易","author":"旧题伏羲、文王、孔子","cat":"bu","edition":"《十三经注疏》本（王弼注、孔颖达疏）","authority":"高","note":"经传合编的通行底本。占筮用本卦变卦，义理与象数两路不可偏废。","source":"public-domain","status":"metadata","passageCount":0},{"id":"meihua-yishu","title":"梅花易数","author":"旧题宋·邵雍","cat":"bu","edition":"清刻本","authority":"中","note":"托名邵雍，实为明人辑录。起卦简捷，最宜初学者体会象数。","source":"public-domain","status":"metadata","passageCount":0},{"id":"bushi-zhengzong","title":"卜筮正宗","author":"清·王洪绪","cat":"bu","edition":"清康熙刻本","authority":"高","note":"六爻纳甲体系完备，条理清楚，是六爻入门与进阶的常用底本。","source":"public-domain","status":"metadata","passageCount":0},{"id":"zengshan-buyi","title":"增删卜易","author":"清·野鹤老人","cat":"bu","edition":"清乾隆刻本","authority":"高","note":"以实占案例立论，重验证，少空谈，宜与《卜筮正宗》对读。","source":"public-domain","status":"metadata","passageCount":0},{"id":"liuren-da-quan","title":"六壬大全","author":"明·佚名 辑","cat":"bu","edition":"《四库全书》本（十二卷）","authority":"高","note":"四库著录，六壬课式与神将最全，是六壬的骨干文献。","source":"public-domain","status":"metadata","passageCount":0},{"id":"xiaoliuren-ben","title":"小六壬（掐指一算）","author":"民间口诀，无单一作者","cat":"bu","edition":"通行口诀本","authority":"中","note":"六宫（大安、留连、速喜、赤口、小吉、空亡）依月日时顺数。口诀流派多，取最通行的一套。","source":"public-domain","status":"excerpts","passageCount":2},{"id":"shenxiang-quanbian","title":"神相全编","author":"旧题宋·陈抟，明人增补","cat":"xiang","edition":"明万历刻本（《四库全书存目丛书》影印）","authority":"高","note":"十二卷，集相法之大成。托名陈抟，实际成书于明。明刻本最全，清《图书集成》本有删节。","source":"public-domain","status":"excerpts","passageCount":6},{"id":"mayi-shenxiang","title":"麻衣神相","author":"旧题宋·麻衣道者","cat":"xiang","edition":"明刊本","authority":"中","note":"流传最广的相书，坊刻极多，讹误亦多。宜取明刊足本，勿用晚近删改本。","source":"public-domain","status":"excerpts","passageCount":5},{"id":"taiqing-shenjian","title":"太清神鉴","author":"旧题后周·王朴","cat":"xiang","edition":"《四库全书》本（六卷）","authority":"高","note":"四库自《永乐大典》辑出，是现存体系较古的相书，文字可信度高。","source":"public-domain","status":"metadata","passageCount":2},{"id":"liuzhuang-xiangfa","title":"柳庄相法","author":"明·袁珙","cat":"xiang","edition":"明刻本","authority":"中","note":"袁珙（柳庄）以相术名于永乐朝。书多后人附益，需与《明史》本传参看。","source":"public-domain","status":"metadata","passageCount":2},{"id":"xiangli-hengzhen","title":"相理衡真","author":"清·陈钊","cat":"xiang","edition":"清道光刻本","authority":"中","note":"清代相法总结性著作，条理清晰，附图较多。","source":"public-domain","status":"metadata","passageCount":1},{"id":"zangshu","title":"葬书","author":"旧题晋·郭璞","cat":"kan","edition":"《四库全书》本","authority":"高","note":"风水理论的源头文本。「乘生气」三字是全书纲领。后人注本极多，宜以四库本原文为准。","source":"public-domain","status":"excerpts","passageCount":5},{"id":"bazhai-mingjing","title":"八宅明镜","author":"旧题明·顾吾庐","cat":"kan","edition":"清乾隆刻本","authority":"中","note":"八宅法最流行的读本。作者与成书年代有争议，用法以东西四宅、大游年歌为骨干。","source":"public-domain","status":"excerpts","passageCount":3},{"id":"yangzhai-sanyao","title":"阳宅三要","author":"清·赵九峰","cat":"kan","edition":"清道光刻本","authority":"高","note":"以门、主、灶为三要，重实用，是阳宅法的入门正书。","source":"public-domain","status":"excerpts","passageCount":1},{"id":"shenshi-xuankong","title":"沈氏玄空学","author":"清·沈竹礽（沈绍勋）","cat":"kan","edition":"民国铅印本","authority":"高","note":"玄空飞星的集成之作。沈氏自述得章仲山传本，书出较晚，理论完整。","source":"public-domain","status":"metadata","passageCount":0},{"id":"dili-wujue","title":"地理五诀","author":"清·赵九峰","cat":"kan","edition":"清道光刻本","authority":"中","note":"龙、穴、砂、水、向五诀，是峦头法的普及读本。","source":"public-domain","status":"metadata","passageCount":0},{"id":"xieji-bianfang","title":"协纪辨方书","author":"清·允禄 等奉敕撰","cat":"ze","edition":"《四库全书》本（三十六卷）","authority":"高","note":"择日的官修总汇，神煞、宜忌、建除的权威依据。乾隆四年武英殿本最善。","source":"public-domain","status":"excerpts","passageCount":5},{"id":"xiangji-tongshu","title":"象吉通书","author":"清·魏鉴","cat":"ze","edition":"清刻本","authority":"中","note":"民间择日常用通书，内容庞杂，宜与《协纪辨方书》对校后使用。","source":"public-domain","status":"metadata","passageCount":0},{"id":"aotou-tongshu","title":"鳌头通书","author":"清·佚名","cat":"ze","edition":"清刻本","authority":"中","note":"通书类汇编，实用条目多，理论性弱。","source":"public-domain","status":"metadata","passageCount":0},{"id":"yuxia-ji","title":"玉匣记","author":"旧题晋·许真君","cat":"ze","edition":"清刻本","authority":"低","note":"民俗择日手册，托名许逊。流传广而来源杂，只宜作民俗材料，不宜作术理依据。","source":"public-domain","status":"metadata","passageCount":0}],"passages":[{"id":"dts-01","book":"ditiansui","kind":"原文","chapter":"通神论·寒暖","text":"天道有寒暖，发育万物，人道得之，不可过也。","tags":["命","调候","五行"]},{"id":"dts-02","book":"ditiansui","kind":"原文","chapter":"通神论·燥湿","text":"地道有燥湿，生成品汇，人道得之，不可偏也。","tags":["命","调候","五行"]},{"id":"dts-03","book":"ditiansui","kind":"原文","chapter":"六亲论","text":"何知其人富，财气通门户；何知其人贵，官星有理会。","tags":["命","财官","格局"]},{"id":"zpzq-01","book":"ziping-zhenquan","kind":"原文","chapter":"论用神","text":"八字用神，专求月令，以日干配月令地支，而生克不同，格局分焉。","tags":["命","用神","月令"]},{"id":"smth-01","book":"sanming-tonghui","kind":"提要","chapter":"卷首·十神","text":"以日干为我，与其余三干四支的生克关系定十神：比肩、劫财、食神、伤官、偏财、正财、七杀、正官、偏印、正印。十神不是吉凶标签，而是关系的名字。","tags":["命","十神"]},{"id":"qttj-01","book":"qiongtong-baojian","kind":"提要","chapter":"调候总论","text":"按月令寒暖燥湿取用：先看日主生于何月、需何气，再论扶抑。调候与扶抑冲突时，先调候后扶抑。","tags":["命","调候","用神"]},{"id":"zangshu-03","book":"zangshu","kind":"原文","chapter":"内篇","text":"人受体于父母，本骸得气，遗体受荫。","tags":["堪舆","生气","感应"]},{"id":"yzsy-01","book":"yangzhai-sanyao","kind":"提要","chapter":"卷首","text":"阳宅三要：门、主、灶。门为一宅之口，主为一家之尊，灶为一室之养。三者方位相配，再看宅命是否同组。","tags":["堪舆","阳宅","门主灶"]},{"id":"bzmj-01","book":"bazhai-mingjing","kind":"提要","chapter":"东西四宅","text":"以坐山定宅卦，以生年定命卦。坎、离、震、巽为东四，乾、坤、艮、兑为西四。命宅同组则气口相合，异组则以床位、书桌、常驻位置化解。","tags":["堪舆","八宅","命卦"]},{"id":"sxqb-01","book":"shenxiang-quanbian","kind":"提要","chapter":"相法总纲","text":"相分三停：上停主少年至三十，中停主三十至五十，下停主五十以后。五官各有所主，须合看，不可执一官定人。","tags":["相","三停","五官"]},{"id":"myx-01","book":"mayi-shenxiang","kind":"提要","chapter":"形神","text":"相不独论。形不足而神有余者，犹可为；形有余而神不足者，难持久。看相先看神，再看骨肉气色。","tags":["相","形神","总纲"]},{"id":"tqsj-01","book":"taiqing-shenjian","kind":"提要","chapter":"形神气色","text":"形、神、气、色四者，形为骨肉，神为目光，气为呼吸，色为肤色。四者之中，神最易变，也最难看。","tags":["相","形神","气色"]},{"id":"xlr-01","book":"xiaoliuren-ben","kind":"提要","chapter":"六宫","text":"小六壬六宫：大安、留连、速喜、赤口、小吉、空亡。以农历月、日、时三数，从大安起顺数，落宫断事。","tags":["卜","小六壬","六宫"]},{"id":"xlr-02","book":"xiaoliuren-ben","kind":"原文","chapter":"六宫口诀（节引）","text":"大安事事昌；留连事难成；速喜喜来临；赤口主口舌；小吉最吉昌；空亡事不祥。","tags":["卜","小六壬","口诀"]},{"id":"xjbf-01","book":"xieji-bianfang","kind":"提要","chapter":"建除十二神","text":"建除十二神：建、除、满、平、定、执、破、危、成、收、开、闭。以月建与日辰相配，周而复始。除、危、定、执、成、开为吉，建、满、平、收、破、闭多忌。","tags":["择日","建除","宜忌"]},{"id":"xjbf-02","book":"xieji-bianfang","kind":"提要","chapter":"择日次序","text":"择日先看用事，再看月建，再看日辰与主命是否相冲。吉神多而用事宜者为上，不宜只取神煞名目。","tags":["择日","用事","月建"]},{"id":"sx-st-01","book":"shenxiang-quanbian","kind":"提要","chapter":"相分三停","text":"相法以三停分人生三段：上停自发际至眉，主少年至三十，看长辈缘与思路；中停自眉至鼻底，主中年，看财官与执行；下停自鼻底至颏，主晚运与根基。三停匀停为佳，一停独长为偏。","tags":["相","三停","额","鼻","口","颏"]},{"id":"sx-wg-02","book":"shenxiang-quanbian","kind":"提要","chapter":"五官取象","text":"五官各有所主：眉为保寿官，看兄弟与情绪；眼为监察官，看神气与决断；鼻为审辨官，看财帛与自我；口为出纳官，看言语与食禄；耳为采听官，看早年与信息。五官贵在相配，不贵在单处突出。","tags":["相","五官","眉","眼","鼻","口","耳"]},{"id":"sx-wy-03","book":"shenxiang-quanbian","kind":"提要","chapter":"五岳四渎","text":"五岳者，额为南岳，颏为北岳，鼻为中岳，两颧为东西岳。五岳宜相互朝拱，中岳宜高而不孤，东西岳宜辅而不逼。四渎指耳目口鼻之窍，宜清而不滞。","tags":["相","五岳","颧","额","鼻"]},{"id":"sx-qse-04","book":"liuzhuang-xiangfa","kind":"提要","chapter":"气色先后","text":"相法先看骨格，次看气色。骨格定一生之局，气色看一时之运。气色宜明润含蓄，忌晦暗浮燥；四时气色各有主，不可执一而论。","tags":["相","气色","骨相"]},{"id":"my-sx-05","book":"mayi-shenxiang","kind":"提要","chapter":"掌型五行","text":"掌型分五行：木形掌长而瘦，土形掌厚而方，水形掌圆而软，金形掌方而坚，火形掌上尖下阔。掌型只论形态，须与指长、掌厚合看，不可单取一项。","tags":["相","手相","掌型","五行"]},{"id":"my-sx-06","book":"mayi-shenxiang","kind":"提要","chapter":"掌中三线","text":"掌中三线：生命线自虎口环拇指根而下，看精力与根基；智慧线自拇指与食指之间横出，看思路与决断；感情线自小指下横出，看情绪与人事。三线宜深长连贯，忌断裂交杂。","tags":["相","手相","生命线","智慧线","感情线"]},{"id":"my-sx-07","book":"mayi-shenxiang","kind":"提要","chapter":"掌丘与指","text":"掌丘以丰满者为气足：金星丘在拇指根，主精力；木星丘在食指根，主进取；月丘在小指下缘，主想象。指长掌短者偏思，指短掌长者偏行；食指与无名指长短之比，只作性格倾向参考。","tags":["相","手相","掌丘","指长","金星丘"]},{"id":"tq-gx-08","book":"taiqing-shenjian","kind":"提要","chapter":"骨相与形神","text":"太清神鉴重形神：形者骨肉皮毛，神者眼神气色。形可有余，神不可散；骨欲其藏，肉欲其称。相形不如相神，神藏于目，动静之间最见真伪。","tags":["相","骨相","神气","眼"]},{"id":"lz-zhi-09","book":"liuzhuang-xiangfa","kind":"提要","chapter":"痣与瑕疵","text":"痣有善恶：色润而藏者为善，色枯而露者为恶。面痣以隐为贵，显处之痣只作提醒，不作吉凶断语。相法论痣，须合部位与气色，不可见痣即断。","tags":["相","痣","气色"]},{"id":"xl-ht-10","book":"xiangli-hengzhen","kind":"提要","chapter":"相不独论","text":"相理衡真反复申明：相不独论。一官之美不能掩五官之失，一面之象不能定一生之运。须合形、神、气、色，再参以行事与环境，方为完相。","tags":["相","相不独论","形神"]},{"id":"zs-01","book":"zangshu","kind":"原文","chapter":"内篇","text":"葬者，乘生气也。五气行乎地中，发而生乎万物。","tags":["堪舆","阴宅","葬","生气","风水"],"source":"《葬书》内篇（通行本）"},{"id":"zs-02","book":"zangshu","kind":"原文","chapter":"内篇","text":"气乘风则散，界水则止。","tags":["堪舆","阴宅","风水","水法"],"source":"《葬书》内篇（通行本）"},{"id":"zs-03","book":"zangshu","kind":"原文","chapter":"内篇","text":"古人聚之使不散，行之使有止，故谓之风水。","tags":["堪舆","阴宅","风水"],"source":"《葬书》内篇（通行本）"},{"id":"dy-01","book":"bazhai-mingjing","kind":"原文","chapter":"大游年歌","text":"乾六天五祸绝延生，坎五天生延绝祸六，艮六绝祸生延天五，震延生祸绝五天六，巽天五六祸生绝延，离六五绝延祸生天，坤天延绝生祸五六，兑生祸延绝六五天。","tags":["堪舆","阳宅","八宅","大游年","九星"],"source":"八宅通行歌诀"},{"id":"jc-01","book":"xieji-bianfang","kind":"原文","chapter":"建除","text":"建满平收黑，除危定执黄，成开皆可用，闭破不相当。","tags":["择日","建除","黄黑道","宜忌"],"source":"建除黄黑道通行口诀"},{"id":"bz-01","book":"bazhai-mingjing","kind":"提要","chapter":"东西四宅","text":"八宅以坐向分东四宅与西四宅：坎、离、震、巽为东四；乾、坤、艮、兑为西四。命卦与宅卦同组为吉，异组则方位于人不利。","tags":["堪舆","阳宅","八宅","东西四宅","命卦"],"source":"本项目据八宅通行法归纳"},{"id":"sh-01","book":"zangshu","kind":"提要","chapter":"三合双山","text":"三合水法以双山五行定局：申子辰属水、寅午戌属火、巳酉丑属金、亥卯未属木。定局之后按长生十二宫论来去水，宜生旺方来、墓绝方去。","tags":["堪舆","阴宅","三合","双山","十二长生","水法"],"source":"本项目据三合通行法归纳"},{"id":"jc-02","book":"xieji-bianfang","kind":"提要","chapter":"建除取义","text":"建除十二神依次为建、除、满、平、定、执、破、危、成、收、开、闭。建为月建，破为月破；成、开、定、执多取，破、闭、平、收多避。","tags":["择日","建除","月建","月破","宜忌"],"source":"本项目据建除通行法归纳"},{"id":"ze-01","book":"xieji-bianfang","kind":"提要","chapter":"冲煞","text":"择日以日支与主事人生年支相冲为冲本命，大事宜避；月破、岁破另论。冲煞只作避忌之一，不代替对具体事项的判断。","tags":["择日","冲煞","本命","月破","岁破"],"source":"本项目据通书通行法归纳"},{"id":"sx-qse-11","book":"shenxiang-quanbian","kind":"提要","chapter":"气色四时","text":"气色分四时：春青、夏赤、秋白、冬黑，四季末十八日属土。气色宜明润含蓄，忌晦暗浮燥；看气色先分部位，再论生克。","tags":["相","气色","四时","五行"],"source":"本项目据相法通行说归纳"},{"id":"my-zhangqiu-12","book":"mayi-shenxiang","kind":"提要","chapter":"掌丘分区","text":"掌丘分七区：金星丘在拇指根，主精力；木星丘在食指根，主进取；土星丘在中指根，主责任；太阳丘在无名指根，主声名；水星丘在小指根，主应变；月丘在小指下缘，主想象；火星丘在虎口与掌缘，主胆气。","tags":["相","手相","掌丘","金星丘","月丘","火星丘"],"source":"本项目据手相通行说归纳"},{"id":"sx-wyue-13","book":"shenxiang-quanbian","kind":"提要","chapter":"五岳朝拱","text":"五岳以鼻为中岳，额南岳，颏北岳，两颧东西岳。五岳宜朝拱有情：中岳宜高而不孤，东西岳宜辅而不逼，南北岳宜称而不陷。","tags":["相","五岳","颧","额","鼻","颏"],"source":"本项目据相法通行说归纳"}]};
 const __bookOf = (id) => __KB.books.find((b) => b.id === id) || {};
 const api = {
   online: false,
@@ -4285,13 +4281,30 @@ function nowLabel(date = new Date()) {
 
 const BASE = '/assets/vendor/mediapipe/';
 
+/* 本地模型加载兜底：wasm 下载慢 / MIME 配错 / 缓存写失败 / GPU 初始化挂起时，
+   不能让 await 无限挂着（按钮会永久「看相中」）。超时后 reject，让上层降级到
+   服务端视觉模型估测，不阻塞问事。 */
+const LOAD_TIMEOUT = 15000;
+
+const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
+  const t = setTimeout(() => reject(new Error(`${label}超时`)), ms);
+  promise.then(
+    (v) => { clearTimeout(t); resolve(v); },
+    (e) => { clearTimeout(t); reject(e); },
+  );
+});
+
 let landmarkerPromise = null;
 
 async function getLandmarker() {
   if (!landmarkerPromise) {
     landmarkerPromise = (async () => {
-      const { FaceLandmarker, FilesetResolver } = await import(`${BASE}vision_bundle.mjs`);
-      const vision = await FilesetResolver.forVisionTasks(`${BASE}wasm`);
+      const { FaceLandmarker, FilesetResolver } = await withTimeout(
+        import(`${BASE}vision_bundle.mjs`), LOAD_TIMEOUT, '识别模块加载',
+      );
+      const vision = await withTimeout(
+        FilesetResolver.forVisionTasks(`${BASE}wasm`), LOAD_TIMEOUT, '识别环境加载',
+      );
       const make = (delegate) => FaceLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: `${BASE}face_landmarker.task`, delegate },
         runningMode: 'IMAGE',
@@ -4301,16 +4314,16 @@ async function getLandmarker() {
         minTrackingConfidence: 0.4,
       });
       try {
-        return await make('GPU');
+        return await withTimeout(make('GPU'), LOAD_TIMEOUT, '模型初始化');
       } catch {
-        return await make('CPU');
+        return await withTimeout(make('CPU'), LOAD_TIMEOUT, '模型初始化');
       }
     })().catch((e) => {
       landmarkerPromise = null;
       throw e;
     });
   }
-  return landmarkerPromise;
+  return withTimeout(landmarkerPromise, LOAD_TIMEOUT * 3, '模型加载');
 }
 
 const loadImage = (src) => new Promise((resolve, reject) => {
@@ -4469,8 +4482,12 @@ let handPromise = null;
 async function getHandLandmarker() {
   if (!handPromise) {
     handPromise = (async () => {
-      const { HandLandmarker, FilesetResolver } = await import(`${BASE}vision_bundle.mjs`);
-      const vision = await FilesetResolver.forVisionTasks(`${BASE}wasm`);
+      const { HandLandmarker, FilesetResolver } = await withTimeout(
+        import(`${BASE}vision_bundle.mjs`), LOAD_TIMEOUT, '识别模块加载',
+      );
+      const vision = await withTimeout(
+        FilesetResolver.forVisionTasks(`${BASE}wasm`), LOAD_TIMEOUT, '识别环境加载',
+      );
       const make = (delegate) => HandLandmarker.createFromOptions(vision, {
         baseOptions: { modelAssetPath: `${BASE}hand_landmarker.task`, delegate },
         runningMode: 'IMAGE',
@@ -4479,10 +4496,11 @@ async function getHandLandmarker() {
         minHandPresenceConfidence: 0.4,
         minTrackingConfidence: 0.4,
       });
-      try { return await make('GPU'); } catch { return await make('CPU'); }
+      try { return await withTimeout(make('GPU'), LOAD_TIMEOUT, '模型初始化'); }
+      catch { return await withTimeout(make('CPU'), LOAD_TIMEOUT, '模型初始化'); }
     })().catch((e) => { handPromise = null; throw e; });
   }
-  return handPromise;
+  return withTimeout(handPromise, LOAD_TIMEOUT * 3, '模型加载');
 }
 
 const HAND_EDGES = [[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
@@ -4834,8 +4852,6 @@ function readingView(cfg) {
 
       <p class="auto-note">上传照片，点下面的「看 相」，马上出结果，不用做题。</p>
 
-      <p class="scan-status" data-scan hidden><span class="spinner"></span><span>正在识别照片，约 5–15 秒…</span></p>
-
       <button class="manual-link" type="button" data-manual-toggle>没有照片，或想自己逐项选</button>
 
       <div data-manual hidden>
@@ -4856,7 +4872,6 @@ function readingView(cfg) {
     const countBox = $('[data-count-box]', root);
     const slot = $('[data-slot]', root);
     const manual = $('[data-manual]', root);
-    const scan = $('[data-scan]', root);
     let manualMode = false;
 
     const refresh = () => {
@@ -4913,7 +4928,6 @@ function readingView(cfg) {
       openSheet(`
         <h2>用照片来识别？</h2>
         <p>我们会识别这张照片，直接给出结果。照片不会保存，也不会写进记录里。</p>
-        <p>不用您一项项选，直接看结论就行。</p>
         <div class="acts">
           <button class="btn btn-primary" type="button" data-confirm>发送并看相</button>
           <button class="btn btn-ghost" type="button" data-close>取消</button>
@@ -4922,15 +4936,14 @@ function readingView(cfg) {
       $('[data-confirm]')?.addEventListener('click', async () => {
         closeSheet();
         goBtn.disabled = true;
-        goBtn.innerHTML = '<span class="spinner"></span>看 相 中';
-        scan.hidden = false;
-        scan.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        toast('识别中，约 5–15 秒');
+        const busy = (label) => { goBtn.innerHTML = `<span class="spinner"></span>${label}`; };
+        busy('正在准备…');
         try {
           let local = null;
           let quality = null;
           if (type === 'face') {
             try {
+              busy('正在测量…');
               const m = await measureFace(draft.photo);
               if (m.ok) {
                 local = m.measures;
@@ -4946,6 +4959,7 @@ function readingView(cfg) {
             } catch { /* 关键点不可用就走模型估测 */ }
           } else if (type === 'palm') {
             try {
+              busy('正在测量…');
               const m = await measureHand(draft.photo);
               if (m.ok) {
                 local = m.measures;
@@ -4959,6 +4973,7 @@ function readingView(cfg) {
               }
             } catch { /* 手部关键点不可用就走模型估测 */ }
           }
+          busy('正在解读…');
           const out = await api.vision(type, draft.photo, local);
           const entries = Object.entries(out.features || {});
           if (!entries.length) {
@@ -4994,7 +5009,6 @@ function readingView(cfg) {
             toast(msg || '识别失败，再试一次');
           }
         } finally {
-          scan.hidden = true;
           goBtn.disabled = false;
           goBtn.textContent = manualMode ? '生成批注' : '看 相';
         }
@@ -6493,9 +6507,11 @@ const backHead = (title) => `
 
 const methodRow = (m) => `
   <a class="method" href="${esc(m.href)}">
-    <span class="method-name">${esc(m.name)}</span>
-    <span class="method-desc">${esc(m.desc)}</span>
-    <span class="method-go">→</span>
+    <span class="method-info">
+      <span class="method-name">${esc(m.name)}</span>
+      <span class="method-desc">${esc(m.desc)}</span>
+    </span>
+    <span class="method-go">开始</span>
   </a>`;
 
 function categoryView(catId) {

@@ -2,7 +2,20 @@
 const base = '';
 
 async function req(path, opt) {
-  const res = await fetch(base + path, opt);
+  /* 没有超时 = 网络/服务端一挂，按钮就永久转圈。给所有请求套上限；
+     vision 走模型可能慢，单独放宽到 90s，其余 30s。 */
+  const ms = /\/api\/vision\//.test(path) ? 90000 : 30000;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  let res;
+  try {
+    res = await fetch(base + path, { ...opt, signal: ctrl.signal });
+  } catch (e) {
+    if (e.name === 'AbortError') throw new Error('请求超时');
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
   let data = null;
   try { data = await res.json(); } catch { /* 非 JSON */ }
   if (!res.ok) {

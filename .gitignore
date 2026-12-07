@@ -37,3 +37,4 @@ assets/lab/samples/
 samples/
 
 .playwright-cli/
+private/
